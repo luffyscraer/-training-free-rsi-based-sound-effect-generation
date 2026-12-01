@@ -1,0 +1,140 @@
+{
+  "source": "http://43.153.120.21/listen27/audio/",
+  "files": [
+    {
+      "filename": "clip-01.wav",
+      "bytes": 12800080,
+      "sha256": "24cd2097861f0e3b5769577793311e1b45c4f85c2862e00e7f7b19915ca7556d"
+    },
+    {
+      "filename": "clip-02.flac",
+      "bytes": 362827,
+      "sha256": "ea0303fb7dce4494bdd27f885bc56817196c10d90294833bc15d6783760435e0"
+    },
+    {
+      "filename": "clip-03.wav",
+      "bytes": 18176080,
+      "sha256": "8b2eb0c3bcb10afc119d484049c79b1180a267373cd4c933597e88d499a883c9"
+    },
+    {
+      "filename": "clip-04.flac",
+      "bytes": 2858760,
+      "sha256": "73a8ffce844251fc8c10c2482a4d9e559ad61bfb93638bb2caea550f1bbb9a6a"
+    },
+    {
+      "filename": "clip-05.flac",
+      "bytes": 1204170,
+      "sha256": "ea4d0e63949f096a29730f75acc041a79eb45f7898e68c56e3d789fd98ce3e02"
+    },
+    {
+      "filename": "clip-06.flac",
+      "bytes": 869266,
+      "sha256": "2fdd5c3319f54149b7a3da19c949441eaffd88439fca0bccb437725ebbb42f86"
+    },
+    {
+      "filename": "clip-07.wav",
+      "bytes": 5760068,
+      "sha256": "aaabd8f7b62b9cbefa0d2663929d6052f10944d7a8ce72de820078c0e918e798"
+    },
+    {
+      "filename": "clip-08.flac",
+      "bytes": 2931631,
+      "sha256": "d1cf6afd47afdc4e0a9b1b451c9ab34aee964577fce1a2054fef13fa20cc6238"
+    },
+    {
+      "filename": "clip-09.flac",
+      "bytes": 3080674,
+      "sha256": "6a7d9b0a378ba5493e876f6e810630c1d62ad01ce7e687083ff8e8f78ab7a340"
+    },
+    {
+      "filename": "clip-10.flac",
+      "bytes": 3605350,
+      "sha256": "4900ee74d1541a60845ae941e2454ebe743f12418be5b4b114a02687eb02ea55"
+    },
+    {
+      "filename": "clip-11.flac",
+      "bytes": 412491,
+      "sha256": "25d1eea5d583b5eac88dc7f29f5cef535f13843dffe21a92c0d272a38a924083"
+    },
+    {
+      "filename": "clip-12.flac",
+      "bytes": 1483153,
+      "sha256": "fe684a8290ae9fd1228208eab7f2e927d035ae2d3572e0d083ec0e52dedd95a1"
+    },
+    {
+      "filename": "clip-13.flac",
+      "bytes": 1001865,
+      "sha256": "6beb6a65a9199f6db69efec26174d327e65f81e1c044cdd9142e95ae2158585f"
+    },
+    {
+      "filename": "clip-14.flac",
+      "bytes": 1057350,
+      "sha256": "971dba5d1417e0bdeac103deb297828e0a9347fa092baf332ce92fa1adb4538b"
+    },
+    {
+      "filename": "clip-15.wav",
+      "bytes": 3704468,
+      "sha256": "d2866ab6ff5800576bfc4af7dffe551659888b6ec740e6ff2b8e6f0ab6e4afae"
+    },
+    {
+      "filename": "clip-16.wav",
+      "bytes": 3351668,
+      "sha256": "d1114ddf602925f72ff3d700d91f6cc98a21203b6da06106bf77d1e636264a0c"
+    },
+    {
+      "filename": "clip-17.flac",
+      "bytes": 646076,
+      "sha256": "9e6be4df77dc46e401b0e8a2e960f3e5b09ea975cf4fc398b5bc0ec6ee2b4f54"
+    },
+    {
+      "filename": "clip-18.wav",
+      "bytes": 4410068,
+      "sha256": "e3b91e830c4288047ff4f01ddb122e37561db5f9470e119a9b585ff7b701d0c0"
+    },
+    {
+      "filename": "clip-19.wav",
+      "bytes": 3880868,
+      "sha256": "a0596cc7c5b14d9fcd7b2b14ca017a7855094c9eb6bced63ce0fd1c0e138cc5e"
+    },
+    {
+      "filename": "clip-20.flac",
+      "bytes": 651175,
+      "sha256": "0f7a97e1d412edc6dc1601170368e999413f2f529ed81a412970a298d67f5031"
+    },
+    {
+      "filename": "clip-21.wav",
+      "bytes": 4410068,
+      "sha256": "4bbcd9f71f99dc0bc91b43bd192a44764bddb2228a792abb7737014022445512"
+    },
+    {
+      "filename": "clip-22.wav",
+      "bytes": 12020240,
+      "sha256": "95a02f9f24a6556863b6f07f3b807761331f61015fee18f1a5f50f4ef062e256"
+    },
+    {
+      "filename": "clip-23.flac",
+      "bytes": 595542,
+      "sha256": "93b77481a4310ff7388be18ea141448e65d17308cbbdfb4860cc5ec1c37a3315"
+    },
+    {
+      "filename": "clip-24.flac",
+      "bytes": 513842,
+      "sha256": "5d2557053e5a8e5621e3b138114dd87550f0a9a54d0b1313567d6f30ab86293b"
+    },
+    {
+      "filename": "clip-25.flac",
+      "bytes": 3252201,
+      "sha256": "00530f94243831f0f928eff49ea44d93e5e62f600fd8f29fd8183383b77de57b"
+    },
+    {
+      "filename": "clip-26.flac",
+      "bytes": 4498426,
+      "sha256": "46e4913e1be48aa43a9e480f884a33d41aa595d800de40f3e4c61c8f76011395"
+    },
+    {
+      "filename": "clip-27.flac",
+      "bytes": 1420227,
+      "sha256": "e48b7b78517a573ebae9c9b4a3c6994cab772897835bfc86a59da10a6ff11ad1"
+    }
+  ]
+}
