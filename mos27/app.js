@@ -1,5 +1,5 @@
 "use strict";
-const data = await (await fetch("dataset.json")).json();
+const data = await (await fetch("dataset.json?v=score05")).json();
 const $ = id => document.getElementById(id);
 const memory = new Map();
 let persistent = true, player = null;
@@ -30,9 +30,10 @@ write("listener", listener);
 let index = Math.min(data.items.length - 1, Math.max(0, Number(read("index", 0)) || 0));
 const blank = Object.freeze({});
 const pad = i => String(i).padStart(2, "0");
+const isScore = value => Number.isInteger(value) && value >= 0 && value <= 5;
 function getAnswers(item) {
   return Object.fromEntries(data.axes.map(a => [a.key, read(item.id + "/" + a.key, blank)])
-    .filter(entry => entry[1] !== blank));
+    .filter(entry => isScore(entry[1])));
 }
 const dec = new TextDecoder();
 const enc = new TextEncoder();
@@ -47,14 +48,13 @@ function renderAxes() {
   for(const a of data.axes) {
     const row=element("fieldset","axis"), heading=element("legend","axis-title",a.label);
     const scale=element("div","axis-scale"), choices=element("div","axis-choices"), anchors=element("div","axis-anchors");
-    anchors.append(element("span","","1 分 · "+a.low),element("span","","5 分 · "+a.high));
+    anchors.append(element("span","","0 分 · 极差"),element("span","","5 分 · "+a.high));
     scale.append(choices,anchors);
-    for(const value of (a.key === "overall" ? [1,2,3,4,5] : [1,2,3,4,5,null])) {
-      const label=element("label",value===null?"na-choice":"numeric-choice"), input=element("input");
-      input.type="radio"; input.name=a.key; input.value=value===null?"na":String(value);
-      const title=value===null?"无法判断":String(value);
-      label.append(input,element("span","",title));
-      (value===null?scale:choices).append(label);
+    for(const value of [0,1,2,3,4,5]) {
+      const label=element("label","numeric-choice"), input=element("input");
+      input.type="radio"; input.name=a.key; input.value=String(value);
+      label.append(input,element("span","",String(value)));
+      choices.append(label);
     }
     const details=element("details","axis-details"); details.append(element("summary","","评分说明"),element("p","",a.prompt));
     row.append(heading,details,scale);
@@ -66,7 +66,7 @@ function refresh() {
   $("axis-count").textContent="已填 "+count+" / "+data.axes.length+" 项";
   $("rating-options").disabled=!(read(item.id+"/heard",false) || count>0);
   for(const input of $("axes").querySelectorAll("input")) {
-    input.checked=Object.hasOwn(answers,input.name) && (input.value==="na" ? answers[input.name]===null : answers[input.name]===Number(input.value));
+    input.checked=Object.hasOwn(answers,input.name) && answers[input.name]===Number(input.value);
   }
   let full=0;
   data.items.forEach((i,n)=>{
@@ -140,7 +140,9 @@ $("axes").addEventListener("change",event=>{
   const input=event.target;
   if(!input.matches("input[type=radio]") || $("rating-options").disabled) return;
   const id=data.items[index].id;
-  write(id+"/"+input.name,input.value==="na"?null:Number(input.value));
+  const value=Number(input.value);
+  if(!data.axes.some(a=>a.key===input.name) || input.value.trim()==="" || !isScore(value)) return;
+  write(id+"/"+input.name,value);
   write(id+"/updated",new Date().toISOString().slice(0,19).replace("T"," "));
   refresh();
   $("save-state").textContent=persistent?"已保存到本浏览器。":"本项已记录，请在关闭页面前下载 Excel。";
@@ -220,7 +222,7 @@ function exportBook() {
     setCell("D"+row,listener); setCell("E"+row,nickname);
     data.axes.forEach((ax,k)=>{
       const answer=answers[ax.key];
-      setCell(String.fromCharCode(70+k)+row,answer===null?"无法判断":answer);
+      setCell(String.fromCharCode(70+k)+row,answer);
     });
     setCell("K"+row,count===data.axes.length?"已完成":count?"部分已填":"待填");
     setCell("L"+row,read(item.id+"/updated",null));
