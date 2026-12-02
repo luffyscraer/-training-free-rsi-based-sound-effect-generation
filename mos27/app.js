@@ -1,5 +1,5 @@
 "use strict";
-const data = await (await fetch("dataset.json?v=score05")).json();
+const data = await (await fetch("dataset.json?v=alignment03")).json();
 const $ = id => document.getElementById(id);
 const memory = new Map();
 let persistent = true, player = null;
@@ -48,7 +48,7 @@ function renderAxes() {
   for(const a of data.axes) {
     const row=element("fieldset","axis"), heading=element("legend","axis-title",a.label);
     const scale=element("div","axis-scale"), choices=element("div","axis-choices"), anchors=element("div","axis-anchors");
-    anchors.append(element("span","","0 分 · 极差"),element("span","","5 分 · "+a.high));
+    anchors.append(element("span","","0 分 · "+(a.key==="narration_alignment"?a.low:"极差")),element("span","","5 分 · "+a.high));
     scale.append(choices,anchors);
     for(const value of [0,1,2,3,4,5]) {
       const label=element("label","numeric-choice"), input=element("input");
@@ -57,6 +57,7 @@ function renderAxes() {
       choices.append(label);
     }
     const details=element("details","axis-details"); details.append(element("summary","","评分说明"),element("p","",a.prompt));
+    if(a.key==="narration_alignment") details.open=true;
     row.append(heading,details,scale);
     $("axes").append(row);
   }
