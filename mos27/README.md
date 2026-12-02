@@ -12,4 +12,4 @@ Existing full-playback coverage tracking prevents seeking directly to the end fr
 
 Layout inspiration: https://beria-moon.github.io/RAMP/ (embedded media and per-item navigation). Implementation reuses this project's existing listening-study application; RAMP code and media are not copied.
 
-The fifth dimension measures sound-effect timing against the narrated text. It uses its own browser key and Excel column heading. Earlier volume-balance ratings remain in historical exports; returning listeners can complete the new dimension while keeping their other four numeric ratings.
+The fifth dimension rates whether the narration reads the displayed passage faithfully, including added, omitted, substituted, or repeated words. It has its own browser key and Excel column heading. Returning listeners retain their first four ratings and can score narration fidelity separately from earlier timing or volume-balance ratings.
