@@ -65,7 +65,7 @@ function renderAxes() {
 function refresh() {
   const item=data.items[index], answers=getAnswers(item), count=Object.keys(answers).length;
   $("axis-count").textContent="已填 "+count+" / "+data.axes.length+" 项";
-  $("rating-options").disabled=!(read(item.id+"/heard",false) || count>0);
+  $("rating-options").disabled=false;
   for(const input of $("axes").querySelectorAll("input")) {
     input.checked=Object.hasOwn(answers,input.name) && answers[input.name]===Number(input.value);
   }
@@ -101,12 +101,12 @@ function showItem(pos) {
   $("item-title").textContent="片段 "+pad(pos+1);
   $("item-count").textContent="/ 共 "+data.items.length+" 段";
   $("narration-text").textContent=item.text;
-  $("save-state").textContent=Object.keys(getAnswers(item)).length ? "本段已有本地评分，可以继续或修改。" : "完整播放后即可评分。";
+  $("save-state").textContent=Object.keys(getAnswers(item)).length ? "本段已有本地评分，可以继续或修改。" : "可随时填写或修改评分。";
   const a=element("audio"); a.controls=true; a.controlsList="noplaybackrate"; a.preload="metadata"; a.setAttribute("aria-label","片段 "+pad(pos+1)+" 播放器");
   player=a; $("audio-slot").replaceChildren(a); refresh();
   const heard=read(item.id+"/heard",false);
   $("play-state").textContent=heard?"已听完":"待播放";
-  $("listen-message").textContent=heard?"已听完，可重播或修改评分。":"请完整听完本段再评分。";
+  $("listen-message").textContent=heard?"已听完，可重播或修改评分。":"可边听边评分，也可按需重播。";
   a.src=item.media;
   const key=item.id+"/played";
   const capture=()=>{
@@ -126,10 +126,8 @@ function showItem(pos) {
     const ranges=capture(), duration=a.duration;
     const played=ranges.reduce((s,r)=>s+Math.max(0,Math.min(duration,r[1])-Math.min(duration,r[0])),0);
     if(duration-played>Math.min(.35,duration*.015)){
-      let resume=0;
-      for(const [start,end] of ranges){if(start>resume+.03) break;resume=Math.max(resume,end);}
-      a.currentTime=Math.max(0,Math.min(duration-.1,resume-.04));
-      $("play-state").textContent="尚未听全"; $("listen-message").textContent="已定位到未听完的位置，请继续播放。";
+      persistPlayback();
+      $("play-state").textContent="播放结束"; $("listen-message").textContent="可随时评分，也可按需重播。";
       return;
     }
     write(item.id+"/heard",true); refresh();
@@ -155,7 +153,7 @@ $("next").addEventListener("click",()=>{
   if(index<data.items.length-1) showItem(index+1);
   else {
     const pending=data.items.findIndex(i=>Object.keys(getAnswers(i)).length<data.axes.length);
-    if(pending>=0){showItem(pending);$("save-state").textContent="本段尚未完成，请听完后填写全部五项评分。";}
+    if(pending>=0){showItem(pending);$("save-state").textContent="本段尚未完成，请填写全部五项评分。";}
     else $("export").click();
   }
 });
