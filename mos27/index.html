@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="有声书音效盲听评分：聆听完整音频，独立评价五个维度，保存并导出评分。">
+  <meta name="description" content="有声书音效盲听评分：聆听音频，独立评价五个维度，保存并导出评分。">
   <title>有声书音效盲听 · 27 段 MOS</title>
   <link rel="stylesheet" href="style.css?v=score05">
 </head>
@@ -38,11 +38,11 @@
           <div class="section-label"><span>02 · 评价</span><span id="axis-count">已填 0 / 5 项</span></div>
           <h2>这段声音听起来如何？</h2>
           <p class="scale-guide">0 极差 · 1 很差 · 2 较差 · 3 一般 · 4 良好 · 5 优秀</p>
-          <p class="muted help">先完整播放，再独立评分。点击各项“评分说明”可查看判断标准。</p>
-          <fieldset id="rating-options" disabled><legend class="sr-only">五项评分</legend><div id="axes"></div></fieldset>
+          <p class="muted help">可边听边评分，无需完整播放。点击各项“评分说明”可查看判断标准。</p>
+          <fieldset id="rating-options"><legend class="sr-only">五项评分</legend><div id="axes"></div></fieldset>
         </section>
       </div>
-      <footer class="slide-footer"><button id="prev" class="secondary">上一段</button><span id="save-state" role="status">完整播放后即可评分。</span><button id="next" class="primary">下一段</button></footer>
+      <footer class="slide-footer"><button id="prev" class="secondary">上一段</button><span id="save-state" role="status">可随时填写或修改评分。</span><button id="next" class="primary">下一段</button></footer>
     </article>
     <section id="completion" class="completion" hidden><strong>27 段评分全部完成，谢谢你的参与。</strong><span>请下载最新版 Excel，并发给组织者。</span></section>
     <section class="export-bar">
@@ -52,6 +52,6 @@
     </section>
     <p class="bottom-note">支持键盘左右键翻页 · 未填分数会保持空白 · 本地进度请勿使用浏览器“清除网站数据”删除</p>
   </main>
-  <script type="module" src="app.js?v=fidelity04"></script>
+  <script type="module" src="app.js?v=free-rating05"></script>
 </body>
 </html>
